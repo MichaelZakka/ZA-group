@@ -5,6 +5,8 @@ import Products from './components/Products';
 import Vision from './components/Vision';
 import Subsidiaries from './components/Subsidiaries';
 import TargetAudience from './components/TargetAudience';
+import Partners from './components/Partners';
+import Contact from './components/Contact';
 import Footer from './components/Footer';
 
 export default function Home() {
@@ -18,6 +20,8 @@ export default function Home() {
         <Vision />
         <Subsidiaries />
         <TargetAudience />
+        <Partners />
+        <Contact />
         <Footer />
       </main>
     </>

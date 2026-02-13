@@ -10,6 +10,7 @@ const footerLinks = [
   { id: 2, href: '#products', label: { ar: 'المنتجات', en: 'Products' } },
   { id: 3, href: '#vision', label: { ar: 'الرؤية والمهمة', en: 'Vision & Mission' } },
   { id: 4, href: '#clients', label: { ar: 'عملاؤنا', en: 'Clients' } },
+  { id: 5, href: '#contact', label: { ar: 'تواصل معنا', en: 'Contact' } },
 ];
 
 export default function Footer() {
@@ -37,7 +38,7 @@ export default function Footer() {
   }, []);
 
   return (
-    <footer id="contact" className={styles.footer} ref={footerRef}>
+    <footer className={styles.footer} ref={footerRef}>
       <div className="container">
         <div className={`${styles.footerContent} ${isVisible ? styles.visible : ''}`}>
           {/* Logo and Company Info */}

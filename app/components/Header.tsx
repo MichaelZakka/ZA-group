@@ -11,6 +11,7 @@ const navLinks = [
   { id: 'products', label: { ar: 'المنتجات', en: 'Products' } },
   { id: 'vision', label: { ar: 'الرؤية', en: 'Vision' } },
   { id: 'clients', label: { ar: 'عملاؤنا', en: 'Clients' } },
+  { id: 'contact', label: { ar: 'تواصل معنا', en: 'Contact' } },
 ];
 
 export default function Header() {
