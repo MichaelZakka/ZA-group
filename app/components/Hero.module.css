@@ -164,21 +164,22 @@
 
 .scrollIndicator {
   position: absolute;
-  bottom: var(--spacing-lg);
+  bottom: var(--spacing-md);
   left: 50%;
   transform: translateX(-50%);
   background: none;
   border: none;
   cursor: pointer;
   padding: var(--spacing-sm);
-  animation: bounce 2s ease-in-out infinite;
+  z-index: 2;
   opacity: 0;
-  animation-delay: 1.5s;
   transition: opacity 0.3s ease;
 }
 
-.heroContent.visible .scrollIndicator {
+.scrollIndicator.visible {
   opacity: 0.6;
+  animation: bounce 2s ease-in-out infinite;
+  animation-delay: 1.5s;
 }
 
 .scrollIndicator:hover {

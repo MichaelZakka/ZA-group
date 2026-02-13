@@ -1,0 +1,58 @@
+.languageSwitcher {
+  display: flex;
+  gap: var(--spacing-xs);
+  background: var(--color-white);
+  padding: 4px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  border: 1px solid var(--color-border);
+}
+
+.langButton {
+  padding: 8px 16px;
+  border: none;
+  background: transparent;
+  color: var(--color-text-gray);
+  font-size: 0.875rem;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.langButton::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--color-primary-green);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  z-index: -1;
+}
+
+.langButton:hover {
+  color: var(--color-primary-green);
+  transform: scale(1.05);
+}
+
+.langButton.active {
+  background: var(--color-primary-green);
+  color: var(--color-white);
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(42, 105, 63, 0.3);
+}
+
+.langButton.active::before {
+  transform: scaleX(1);
+}
+
+@media (max-width: 768px) {
+  .langButton {
+    padding: 6px 12px;
+    font-size: 0.8125rem;
+  }
+}
+

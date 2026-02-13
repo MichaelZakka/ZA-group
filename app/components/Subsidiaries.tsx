@@ -2,38 +2,62 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { MdWorkOutline } from 'react-icons/md';
+import { useLanguage } from '../contexts/LanguageContext';
 import styles from './Subsidiaries.module.css';
 
 const subsidiaries = [
   {
     id: 1,
-    name: 'شركة تابعة 1',
-    nameEn: 'Subsidiary Company 1',
-    description: 'متخصصة في منتجات الألبان والمشروبات',
-    descriptionEn: 'Specialized in dairy products and beverages',
-    scope: 'محلي ودولي',
+    name: {
+      ar: 'شركة تابعة 1',
+      en: 'Subsidiary Company 1',
+    },
+    description: {
+      ar: 'متخصصة في منتجات الألبان والمشروبات',
+      en: 'Specialized in dairy products and beverages',
+    },
+    scope: {
+      ar: 'محلي ودولي',
+      en: 'Local & International',
+    },
   },
   {
     id: 2,
-    name: 'شركة تابعة 2',
-    nameEn: 'Subsidiary Company 2',
-    description: 'منتجات الحلويات والمخبوزات',
-    descriptionEn: 'Confectionery and bakery products',
-    scope: 'محلي',
+    name: {
+      ar: 'شركة تابعة 2',
+      en: 'Subsidiary Company 2',
+    },
+    description: {
+      ar: 'منتجات الحلويات والمخبوزات',
+      en: 'Confectionery and bakery products',
+    },
+    scope: {
+      ar: 'محلي',
+      en: 'Local',
+    },
   },
   {
     id: 3,
-    name: 'شركة تابعة 3',
-    nameEn: 'Subsidiary Company 3',
-    description: 'التوزيع والخدمات اللوجستية',
-    descriptionEn: 'Distribution and logistics services',
-    scope: 'دولي',
+    name: {
+      ar: 'شركة تابعة 3',
+      en: 'Subsidiary Company 3',
+    },
+    description: {
+      ar: 'التوزيع والخدمات اللوجستية',
+      en: 'Distribution and logistics services',
+    },
+    scope: {
+      ar: 'دولي',
+      en: 'International',
+    },
   },
 ];
 
 export default function Subsidiaries() {
   const [isVisible, setIsVisible] = useState(false);
+  const [selectedSubsidiary, setSelectedSubsidiary] = useState<number | null>(null);
   const sectionRef = useRef<HTMLElement>(null);
+  const { language } = useLanguage();
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -54,16 +78,48 @@ export default function Subsidiaries() {
     return () => observer.disconnect();
   }, []);
 
+  useEffect(() => {
+    const handleEscape = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setSelectedSubsidiary(null);
+      }
+    };
+
+    if (selectedSubsidiary !== null) {
+      document.addEventListener('keydown', handleEscape);
+      document.body.style.overflow = 'hidden';
+    }
+
+    return () => {
+      document.removeEventListener('keydown', handleEscape);
+      document.body.style.overflow = 'unset';
+    };
+  }, [selectedSubsidiary]);
+
+  const handleLearnMore = (id: number) => {
+    setSelectedSubsidiary(id);
+  };
+
+  const closeModal = () => {
+    setSelectedSubsidiary(null);
+  };
+
+  const selectedData = selectedSubsidiary 
+    ? subsidiaries.find(s => s.id === selectedSubsidiary)
+    : null;
+
   return (
     <section className={styles.subsidiaries} ref={sectionRef}>
       <div className="container">
         <div className={`${styles.header} ${isVisible ? styles.visible : ''}`}>
           <h2 className={styles.sectionTitle}>
-            <span className={styles.titleArabic}>الشركات التابعة</span>
-            <span className={styles.titleEnglish}>Subsidiary Companies</span>
+            {language === 'ar' ? 'الشركات التابعة' : 'Subsidiary Companies'}
           </h2>
           <p className={styles.subtitle}>
-            شبكة من الشركات المتخصصة تحت مظلة ZA Gıda
+            {language === 'ar' 
+              ? 'شبكة من الشركات المتخصصة تحت مظلة ZA Gıda'
+              : 'A network of specialized companies under the ZA Gıda umbrella'
+            }
           </p>
         </div>
 
@@ -79,23 +135,52 @@ export default function Subsidiaries() {
                   <div className={styles.cardIcon}>
                     <MdWorkOutline size={56} />
                   </div>
-                  <div className={styles.scopeBadge}>{subsidiary.scope}</div>
+                  <div className={styles.scopeBadge}>{subsidiary.scope[language]}</div>
                 </div>
                 
-                <h3 className={styles.subsidiaryNameAr}>{subsidiary.name}</h3>
-                <h4 className={styles.subsidiaryNameEn}>{subsidiary.nameEn}</h4>
-                
-                <p className={styles.subsidiaryDescAr}>{subsidiary.description}</p>
-                <p className={styles.subsidiaryDescEn}>{subsidiary.descriptionEn}</p>
+                <h3 className={styles.subsidiaryName}>{subsidiary.name[language]}</h3>
+                <p className={styles.subsidiaryDesc}>{subsidiary.description[language]}</p>
                 
                 <div className={styles.cardFooter}>
-                  <span className={styles.learnMore}>اعرف المزيد ←</span>
+                  <button 
+                    className={styles.learnMore}
+                    onClick={() => handleLearnMore(subsidiary.id)}
+                    type="button"
+                  >
+                    {language === 'ar' ? 'اعرف المزيد ←' : 'Learn More →'}
+                  </button>
                 </div>
               </div>
             ))}
           </div>
         </div>
       </div>
+
+      {selectedSubsidiary !== null && selectedData && (
+        <div className={styles.modalOverlay} onClick={closeModal}>
+          <div className={styles.modalContent} onClick={(e) => e.stopPropagation()}>
+            <button className={styles.modalClose} onClick={closeModal} aria-label="Close">
+              ×
+            </button>
+            <div className={styles.modalHeader}>
+              <div className={styles.modalIcon}>
+                <MdWorkOutline size={64} />
+              </div>
+              <div className={styles.modalScopeBadge}>{selectedData.scope[language]}</div>
+            </div>
+            <h3 className={styles.modalTitle}>{selectedData.name[language]}</h3>
+            <p className={styles.modalDescription}>{selectedData.description[language]}</p>
+            <div className={styles.modalDetails}>
+              <p className={styles.modalDetailText}>
+                {language === 'ar'
+                  ? 'هذه شركة تابعة متخصصة تحت مظلة ZA Gıda، تقدم منتجات وخدمات عالية الجودة للأسواق المحلية والدولية.'
+                  : 'This is a specialized subsidiary company under the ZA Gıda umbrella, delivering high-quality products and services to local and international markets.'
+                }
+              </p>
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }

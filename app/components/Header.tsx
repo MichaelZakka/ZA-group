@@ -2,19 +2,22 @@
 
 import { useEffect, useState } from 'react';
 import Image from 'next/image';
+import { useLanguage } from '../contexts/LanguageContext';
+import LanguageSwitcher from './LanguageSwitcher';
 import styles from './Header.module.css';
 
 const navLinks = [
-  { id: 'about', labelAr: 'من نحن', labelEn: 'About' },
-  { id: 'products', labelAr: 'المنتجات', labelEn: 'Products' },
-  { id: 'vision', labelAr: 'الرؤية', labelEn: 'Vision' },
-  { id: 'clients', labelAr: 'عملاؤنا', labelEn: 'Clients' },
+  { id: 'about', label: { ar: 'من نحن', en: 'About' } },
+  { id: 'products', label: { ar: 'المنتجات', en: 'Products' } },
+  { id: 'vision', label: { ar: 'الرؤية', en: 'Vision' } },
+  { id: 'clients', label: { ar: 'عملاؤنا', en: 'Clients' } },
 ];
 
 export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('');
+  const { language } = useLanguage();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -74,26 +77,28 @@ export default function Header() {
                 onClick={() => scrollToSection(link.id)}
                 className={`${styles.navLink} ${activeSection === link.id ? styles.active : ''}`}
               >
-                <span className={styles.navLabelAr}>{link.labelAr}</span>
-                <span className={styles.navLabelEn}>{link.labelEn}</span>
+                {link.label[language]}
               </button>
             ))}
             
             <a href="#contact" className={styles.ctaButton} onClick={() => setIsMobileMenuOpen(false)}>
-              <span className={styles.ctaAr}>اتصل بنا</span>
-              <span className={styles.ctaEn}>Contact</span>
+              {language === 'ar' ? 'اتصل بنا' : 'Contact'}
             </a>
           </nav>
 
-          <button
-            className={`${styles.mobileMenuToggle} ${isMobileMenuOpen ? styles.open : ''}`}
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            aria-label="Toggle menu"
-          >
-            <span className={styles.hamburger}></span>
-            <span className={styles.hamburger}></span>
-            <span className={styles.hamburger}></span>
-          </button>
+          <div className={styles.headerActions}>
+            <LanguageSwitcher />
+            
+            <button
+              className={`${styles.mobileMenuToggle} ${isMobileMenuOpen ? styles.open : ''}`}
+              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+              aria-label="Toggle menu"
+            >
+              <span className={styles.hamburger}></span>
+              <span className={styles.hamburger}></span>
+              <span className={styles.hamburger}></span>
+            </button>
+          </div>
         </div>
       </header>
 

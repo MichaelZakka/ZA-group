@@ -2,11 +2,20 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
+import { useLanguage } from '../contexts/LanguageContext';
 import styles from './Footer.module.css';
+
+const footerLinks = [
+  { id: 1, href: '#about', label: { ar: 'من نحن', en: 'About' } },
+  { id: 2, href: '#products', label: { ar: 'المنتجات', en: 'Products' } },
+  { id: 3, href: '#vision', label: { ar: 'الرؤية والمهمة', en: 'Vision & Mission' } },
+  { id: 4, href: '#clients', label: { ar: 'عملاؤنا', en: 'Clients' } },
+];
 
 export default function Footer() {
   const [isVisible, setIsVisible] = useState(false);
   const footerRef = useRef<HTMLElement>(null);
+  const { language } = useLanguage();
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -43,18 +52,17 @@ export default function Footer() {
               />
             </div>
             <p className={styles.footerDescription}>
-              منذ عام 1998، نقدم منتجات غذائية عالية الجودة للأسواق المحلية والدولية
-            </p>
-            <p className={styles.footerDescriptionEn}>
-              Since 1998, delivering premium food products to local and international markets
+              {language === 'ar'
+                ? 'منذ عام 1998، نقدم منتجات غذائية عالية الجودة للأسواق المحلية والدولية'
+                : 'Since 1998, delivering premium food products to local and international markets'
+              }
             </p>
           </div>
 
           {/* Contact Info */}
           <div className={styles.footerSection}>
             <h3 className={styles.footerTitle}>
-              <span className={styles.titleAr}>اتصل بنا</span>
-              <span className={styles.titleEn}>Contact Us</span>
+              {language === 'ar' ? 'اتصل بنا' : 'Contact Us'}
             </h3>
             <div className={styles.contactInfo}>
               <a href="tel:+90" className={styles.contactItem}>
@@ -83,22 +91,21 @@ export default function Footer() {
           {/* Quick Links */}
           <div className={styles.footerSection}>
             <h3 className={styles.footerTitle}>
-              <span className={styles.titleAr}>روابط سريعة</span>
-              <span className={styles.titleEn}>Quick Links</span>
+              {language === 'ar' ? 'روابط سريعة' : 'Quick Links'}
             </h3>
             <nav className={styles.footerNav}>
-              <a href="#about" className={styles.footerLink}>من نحن / About</a>
-              <a href="#products" className={styles.footerLink}>المنتجات / Products</a>
-              <a href="#vision" className={styles.footerLink}>الرؤية والمهمة / Vision</a>
-              <a href="#clients" className={styles.footerLink}>عملاؤنا / Clients</a>
+              {footerLinks.map((link) => (
+                <a key={link.id} href={link.href} className={styles.footerLink}>
+                  {link.label[language]}
+                </a>
+              ))}
             </nav>
           </div>
 
           {/* Social Media */}
           <div className={styles.footerSection}>
             <h3 className={styles.footerTitle}>
-              <span className={styles.titleAr}>تابعنا</span>
-              <span className={styles.titleEn}>Follow Us</span>
+              {language === 'ar' ? 'تابعنا' : 'Follow Us'}
             </h3>
             <div className={styles.socialLinks}>
               <a href="#" className={styles.socialLink} aria-label="Facebook">
@@ -130,13 +137,16 @@ export default function Footer() {
         {/* Bottom Bar */}
         <div className={`${styles.footerBottom} ${isVisible ? styles.visible : ''}`}>
           <p className={styles.copyright}>
-            <span className={styles.copyrightAr}>© 2026 ZA Gıda. جميع الحقوق محفوظة</span>
-            <span className={styles.copyrightSep}>•</span>
-            <span className={styles.copyrightEn}>All Rights Reserved</span>
+            {language === 'ar'
+              ? '© 2026 ZA Gıda. جميع الحقوق محفوظة'
+              : '© 2026 ZA Gıda. All Rights Reserved'
+            }
           </p>
           <div className={styles.yearBadge}>
             <span className={styles.years}>26+</span>
-            <span className={styles.yearsText}>سنة من الخبرة</span>
+            <span className={styles.yearsText}>
+              {language === 'ar' ? 'سنة من الخبرة' : 'Years of Experience'}
+            </span>
           </div>
         </div>
       </div>

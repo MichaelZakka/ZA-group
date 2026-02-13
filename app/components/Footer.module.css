@@ -56,37 +56,14 @@
   font-size: 1rem;
   line-height: 1.8;
   color: rgba(255, 255, 255, 0.8);
-  font-family: var(--font-arabic);
-  margin: 0;
-}
-
-.footerDescriptionEn {
-  font-size: 0.875rem;
-  line-height: 1.6;
-  color: rgba(255, 255, 255, 0.6);
-  font-family: var(--font-english);
   margin: 0;
 }
 
 .footerTitle {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  margin-bottom: var(--spacing-xs);
-}
-
-.titleAr {
   font-size: 1.25rem;
   font-weight: 700;
   color: var(--color-white);
-  font-family: var(--font-arabic);
-}
-
-.titleEn {
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: var(--color-primary-green);
-  font-family: var(--font-english);
+  margin-bottom: var(--spacing-md);
 }
 
 .contactInfo {
@@ -201,26 +178,10 @@
   color: rgba(255, 255, 255, 0.6);
   font-size: 0.875rem;
   margin: 0;
-  display: flex;
-  align-items: center;
-  gap: var(--spacing-xs);
-  flex-wrap: wrap;
-}
-
-.copyrightAr {
-  font-family: var(--font-arabic);
-}
-
-.copyrightSep {
-  color: var(--color-primary-green);
-}
-
-.copyrightEn {
-  font-family: var(--font-english);
 }
 
 .yearBadge {
-  background: linear-gradient(135deg, var(--color-primary-green) 0%, #1e5530 100%);
+  background: var(--color-primary-green);
   padding: 10px var(--spacing-md);
   border-radius: 24px;
   display: flex;
@@ -240,13 +201,11 @@
   font-size: 1.25rem;
   font-weight: 700;
   color: var(--color-white);
-  font-family: var(--font-english);
 }
 
 .yearsText {
   font-size: 0.875rem;
   color: var(--color-white);
-  font-family: var(--font-arabic);
 }
 
 @media (max-width: 968px) {

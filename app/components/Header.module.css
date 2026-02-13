@@ -38,7 +38,7 @@
   content: '';
   position: absolute;
   inset: -8px;
-  background: radial-gradient(circle, rgba(42, 105, 63, 0.1) 0%, transparent 70%);
+  background: rgba(42, 105, 63, 0.1);
   border-radius: 50%;
   opacity: 0;
   transition: opacity var(--transition-normal);
@@ -69,18 +69,23 @@
   gap: var(--spacing-xs);
 }
 
+.headerActions {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+}
+
 .navLink {
   background: none;
   border: none;
   cursor: pointer;
   padding: var(--spacing-xs) var(--spacing-sm);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2px;
   transition: all var(--transition-fast);
   border-radius: 8px;
   position: relative;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-black);
 }
 
 .navLink::after {
@@ -101,90 +106,31 @@
   transform: translateX(-50%) scaleX(1);
 }
 
-.navLink:hover {
+.navLink:hover,
+.navLink.active {
   background: rgba(42, 105, 63, 0.05);
-}
-
-.navLabelAr {
-  font-size: 1rem;
-  font-weight: 600;
-  color: var(--color-black);
-  font-family: var(--font-arabic);
-  transition: color var(--transition-fast);
-}
-
-.navLabelEn {
-  font-size: 0.75rem;
-  font-weight: 500;
-  color: var(--color-text-gray);
-  font-family: var(--font-english);
-  transition: color var(--transition-fast);
-}
-
-.navLink:hover .navLabelAr,
-.navLink.active .navLabelAr {
-  color: var(--color-primary-green);
-}
-
-.navLink:hover .navLabelEn,
-.navLink.active .navLabelEn {
   color: var(--color-primary-green);
 }
 
 .ctaButton {
-  background: linear-gradient(135deg, var(--color-primary-green) 0%, #1e5530 100%);
+  background: var(--color-primary-green);
   color: var(--color-white);
   padding: var(--spacing-xs) var(--spacing-md);
   border-radius: 24px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2px;
   transition: all var(--transition-normal);
-  border: 2px solid rgba(255, 255, 255, 0.3);
   margin-left: var(--spacing-sm);
   cursor: pointer;
   box-shadow: 0 4px 12px rgba(42, 105, 63, 0.2);
-  position: relative;
-  overflow: hidden;
-}
-
-.ctaButton::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(135deg, var(--color-red) 0%, #9a1f23 100%);
-  opacity: 0;
-  transition: opacity var(--transition-normal);
-}
-
-.ctaButton:hover::before {
-  opacity: 1;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-block;
 }
 
 .ctaButton:hover {
+  background: var(--color-red);
   transform: translateY(-3px);
   box-shadow: 0 8px 20px rgba(200, 41, 47, 0.3);
-}
-
-.ctaAr,
-.ctaEn {
-  position: relative;
-  z-index: 1;
-}
-
-.ctaAr {
-  font-size: 1rem;
-  font-weight: 600;
-  font-family: var(--font-arabic);
-  line-height: 1;
-}
-
-.ctaEn {
-  font-size: 0.75rem;
-  font-weight: 500;
-  font-family: var(--font-english);
-  line-height: 1;
 }
 
 .mobileMenuToggle {
@@ -229,26 +175,16 @@
 
   .navLink {
     padding: 6px var(--spacing-xs);
-  }
-
-  .navLabelAr {
     font-size: 0.875rem;
-  }
-
-  .navLabelEn {
-    font-size: 0.7rem;
   }
 
   .ctaButton {
     padding: 6px var(--spacing-sm);
-  }
-
-  .ctaAr {
     font-size: 0.875rem;
   }
 
-  .ctaEn {
-    font-size: 0.7rem;
+  .headerActions {
+    gap: var(--spacing-sm);
   }
 }
 
@@ -279,37 +215,21 @@
 
   .navLink {
     padding: var(--spacing-sm);
-    flex-direction: row;
-    justify-content: space-between;
     border-radius: 12px;
+    font-size: 1.125rem;
+    text-align: left;
   }
 
   .navLink::after {
     display: none;
   }
 
-  .navLabelAr {
-    font-size: 1.125rem;
-  }
-
-  .navLabelEn {
-    font-size: 0.875rem;
-  }
-
   .ctaButton {
     margin: var(--spacing-md) 0 0;
     padding: var(--spacing-sm);
-    flex-direction: row;
-    justify-content: space-between;
     border-radius: 12px;
-  }
-
-  .ctaAr {
     font-size: 1.125rem;
-  }
-
-  .ctaEn {
-    font-size: 0.875rem;
+    text-align: center;
   }
 
   .logoImage {

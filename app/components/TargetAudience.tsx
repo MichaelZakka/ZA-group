@@ -2,43 +2,38 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { MdStorefront, MdCoffeeMaker, MdRestaurant, MdBusiness, MdPublic, MdCake } from 'react-icons/md';
+import { useLanguage } from '../contexts/LanguageContext';
 import styles from './TargetAudience.module.css';
 
 const audiences = [
   {
     id: 1,
-    nameAr: 'تجار الجملة',
-    nameEn: 'Wholesale Traders',
+    name: { ar: 'تجار الجملة', en: 'Wholesale Traders' },
     icon: <MdStorefront size={64} />,
   },
   {
     id: 2,
-    nameAr: 'المقاهي والكافيهات',
-    nameEn: 'Cafés & Coffee Shops',
+    name: { ar: 'المقاهي والكافيهات', en: 'Cafés & Coffee Shops' },
     icon: <MdCoffeeMaker size={64} />,
   },
   {
     id: 3,
-    nameAr: 'المطاعم',
-    nameEn: 'Restaurants',
+    name: { ar: 'المطاعم', en: 'Restaurants' },
     icon: <MdRestaurant size={64} />,
   },
   {
     id: 4,
-    nameAr: 'شركات الأغذية',
-    nameEn: 'Food Companies',
+    name: { ar: 'شركات الأغذية', en: 'Food Companies' },
     icon: <MdBusiness size={64} />,
   },
   {
     id: 5,
-    nameAr: 'الموزعون المحليون والدوليون',
-    nameEn: 'Local & International Distributors',
+    name: { ar: 'الموزعون المحليون والدوليون', en: 'Local & International Distributors' },
     icon: <MdPublic size={64} />,
   },
   {
     id: 6,
-    nameAr: 'محلات الحلويات',
-    nameEn: 'Confectionery Shops',
+    name: { ar: 'محلات الحلويات', en: 'Confectionery Shops' },
     icon: <MdCake size={64} />,
   },
 ];
@@ -46,6 +41,7 @@ const audiences = [
 export default function TargetAudience() {
   const [isVisible, setIsVisible] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
+  const { language } = useLanguage();
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -71,11 +67,13 @@ export default function TargetAudience() {
       <div className="container">
         <div className={`${styles.header} ${isVisible ? styles.visible : ''}`}>
           <h2 className={styles.sectionTitle}>
-            <span className={styles.titleArabic}>عملاؤنا</span>
-            <span className={styles.titleEnglish}>Our Clients</span>
+            {language === 'ar' ? 'عملاؤنا' : 'Our Clients'}
           </h2>
           <p className={styles.subtitle}>
-            نخدم مجموعة واسعة من العملاء في قطاع الأغذية
+            {language === 'ar'
+              ? 'نخدم مجموعة واسعة من العملاء في قطاع الأغذية'
+              : 'We serve a wide range of clients in the food industry'
+            }
           </p>
         </div>
 
@@ -87,8 +85,7 @@ export default function TargetAudience() {
               style={{ animationDelay: `${index * 0.1}s` }}
             >
               <div className={styles.audienceIcon}>{audience.icon}</div>
-              <h3 className={styles.audienceNameAr}>{audience.nameAr}</h3>
-              <p className={styles.audienceNameEn}>{audience.nameEn}</p>
+              <h3 className={styles.audienceName}>{audience.name[language]}</h3>
             </div>
           ))}
         </div>

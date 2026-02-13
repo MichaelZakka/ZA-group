@@ -2,39 +2,32 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { MdLocalCafe, MdIcecream, MdEmojiFoodBeverage, MdCookie } from 'react-icons/md';
+import { useLanguage } from '../contexts/LanguageContext';
 import styles from './Products.module.css';
 
 const products = [
   {
     id: 1,
-    nameAr: 'السحلب',
-    nameEn: 'Salep',
-    descriptionAr: 'مشروب تقليدي دافئ ولذيذ',
-    descriptionEn: 'Traditional warm and delicious drink',
+    name: { ar: 'السحلب', en: 'Salep' },
+    description: { ar: 'مشروب تقليدي دافئ ولذيذ', en: 'Traditional warm and delicious drink' },
     icon: <MdLocalCafe size={80} />,
   },
   {
     id: 2,
-    nameAr: 'كريم شانتيه',
-    nameEn: 'Cream Chantilly',
-    descriptionAr: 'كريمة خفيفة مثالية للحلويات',
-    descriptionEn: 'Light cream perfect for desserts',
+    name: { ar: 'كريم شانتيه', en: 'Cream Chantilly' },
+    description: { ar: 'كريمة خفيفة مثالية للحلويات', en: 'Light cream perfect for desserts' },
     icon: <MdIcecream size={80} />,
   },
   {
     id: 3,
-    nameAr: 'الشوكولا الساخنة',
-    nameEn: 'Hot Chocolate',
-    descriptionAr: 'شوكولاتة غنية وكريمية',
-    descriptionEn: 'Rich and creamy chocolate',
+    name: { ar: 'الشوكولا الساخنة', en: 'Hot Chocolate' },
+    description: { ar: 'شوكولاتة غنية وكريمية', en: 'Rich and creamy chocolate' },
     icon: <MdEmojiFoodBeverage size={80} />,
   },
   {
     id: 4,
-    nameAr: 'الكراميل',
-    nameEn: 'Caramel',
-    descriptionAr: 'نكهة كراميل غنية ولذيذة',
-    descriptionEn: 'Rich and delicious caramel flavor',
+    name: { ar: 'الكراميل', en: 'Caramel' },
+    description: { ar: 'نكهة كراميل غنية ولذيذة', en: 'Rich and delicious caramel flavor' },
     icon: <MdCookie size={80} />,
   },
 ];
@@ -42,6 +35,7 @@ const products = [
 export default function Products() {
   const [isVisible, setIsVisible] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
+  const { language } = useLanguage();
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -67,11 +61,13 @@ export default function Products() {
       <div className="container">
         <div className={`${styles.header} ${isVisible ? styles.visible : ''}`}>
           <h2 className={styles.sectionTitle}>
-            <span className={styles.titleArabic}>منتجاتنا</span>
-            <span className={styles.titleEnglish}>Our Products</span>
+            {language === 'ar' ? 'منتجاتنا' : 'Our Products'}
           </h2>
           <p className={styles.subtitle}>
-            منتجات عالية الجودة للاستخدام المهني والتجاري
+            {language === 'ar'
+              ? 'منتجات عالية الجودة للاستخدام المهني والتجاري'
+              : 'Premium quality products for professional and commercial use'
+            }
           </p>
         </div>
 
@@ -83,12 +79,10 @@ export default function Products() {
               style={{ animationDelay: `${index * 0.1}s` }}
             >
               <div className={styles.productIcon}>{product.icon}</div>
-              <h3 className={styles.productNameAr}>{product.nameAr}</h3>
-              <h4 className={styles.productNameEn}>{product.nameEn}</h4>
-              <p className={styles.productDescAr}>{product.descriptionAr}</p>
-              <p className={styles.productDescEn}>{product.descriptionEn}</p>
+              <h3 className={styles.productName}>{product.name[language]}</h3>
+              <p className={styles.productDesc}>{product.description[language]}</p>
               <div className={styles.productBadge}>
-                <span>منتج احترافي</span>
+                <span>{language === 'ar' ? 'منتج احترافي' : 'Professional Product'}</span>
               </div>
             </div>
           ))}

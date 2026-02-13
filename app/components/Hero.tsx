@@ -2,10 +2,12 @@
 
 import { useEffect, useState } from 'react';
 import Image from 'next/image';
+import { useLanguage } from '../contexts/LanguageContext';
 import styles from './Hero.module.css';
 
 export default function Hero() {
   const [isVisible, setIsVisible] = useState(false);
+  const { language } = useLanguage();
 
   useEffect(() => {
     setIsVisible(true);
@@ -31,21 +33,27 @@ export default function Hero() {
         </div>
         
         <h1 className={styles.headline}>
-          <span className={styles.arabicText}>ZA Gıda - الجودة والثقة منذ 1998</span>
+          {language === 'ar' 
+            ? 'ZA Gıda - الجودة والثقة منذ 1998'
+            : 'ZA Gıda - Quality and Trust Since 1998'
+          }
         </h1>
         
         <p className={styles.tagline}>
-          منتجات غذائية عالية الجودة للاستخدام المهني والتجاري
+          {language === 'ar'
+            ? 'منتجات غذائية عالية الجودة للاستخدام المهني والتجاري'
+            : 'Premium Food Products for Professional & Commercial Use'
+          }
         </p>
-        
-        <p className={styles.taglineEnglish}>
-          Premium Food Products for Professional & Commercial Use
-        </p>
-
-        <button className={styles.scrollIndicator} onClick={scrollToNext} aria-label="Scroll down">
-          <div className={styles.scrollArrow}></div>
-        </button>
       </div>
+      
+      <button 
+        className={`${styles.scrollIndicator} ${isVisible ? styles.visible : ''}`} 
+        onClick={scrollToNext} 
+        aria-label="Scroll down"
+      >
+        <div className={styles.scrollArrow}></div>
+      </button>
     </section>
   );
 }
