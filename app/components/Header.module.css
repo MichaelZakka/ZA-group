@@ -1,0 +1,352 @@
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background: var(--color-white);
+  transition: all var(--transition-normal);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0);
+  border-bottom: 1px solid transparent;
+}
+
+.header.scrolled {
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(42, 105, 63, 0.1);
+}
+
+.headerContainer {
+  max-width: var(--container-max-width);
+  margin: 0 auto;
+  padding: var(--spacing-sm) var(--spacing-md);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--spacing-lg);
+}
+
+.logo {
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  flex-shrink: 0;
+  position: relative;
+}
+
+.logo::after {
+  content: '';
+  position: absolute;
+  inset: -8px;
+  background: radial-gradient(circle, rgba(42, 105, 63, 0.1) 0%, transparent 70%);
+  border-radius: 50%;
+  opacity: 0;
+  transition: opacity var(--transition-normal);
+}
+
+.logo:hover {
+  transform: scale(1.05);
+}
+
+.logo:hover::after {
+  opacity: 1;
+}
+
+.logoImage {
+  max-width: 120px;
+  height: auto;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.1));
+  transition: filter var(--transition-normal);
+}
+
+.logo:hover .logoImage {
+  filter: drop-shadow(0 4px 12px rgba(42, 105, 63, 0.2));
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+}
+
+.navLink {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: var(--spacing-xs) var(--spacing-sm);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  transition: all var(--transition-fast);
+  border-radius: 8px;
+  position: relative;
+}
+
+.navLink::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%) scaleX(0);
+  width: 80%;
+  height: 3px;
+  background: var(--color-primary-green);
+  border-radius: 2px;
+  transition: transform var(--transition-fast);
+}
+
+.navLink:hover::after,
+.navLink.active::after {
+  transform: translateX(-50%) scaleX(1);
+}
+
+.navLink:hover {
+  background: rgba(42, 105, 63, 0.05);
+}
+
+.navLabelAr {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-black);
+  font-family: var(--font-arabic);
+  transition: color var(--transition-fast);
+}
+
+.navLabelEn {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--color-text-gray);
+  font-family: var(--font-english);
+  transition: color var(--transition-fast);
+}
+
+.navLink:hover .navLabelAr,
+.navLink.active .navLabelAr {
+  color: var(--color-primary-green);
+}
+
+.navLink:hover .navLabelEn,
+.navLink.active .navLabelEn {
+  color: var(--color-primary-green);
+}
+
+.ctaButton {
+  background: linear-gradient(135deg, var(--color-primary-green) 0%, #1e5530 100%);
+  color: var(--color-white);
+  padding: var(--spacing-xs) var(--spacing-md);
+  border-radius: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  transition: all var(--transition-normal);
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  margin-left: var(--spacing-sm);
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(42, 105, 63, 0.2);
+  position: relative;
+  overflow: hidden;
+}
+
+.ctaButton::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--color-red) 0%, #9a1f23 100%);
+  opacity: 0;
+  transition: opacity var(--transition-normal);
+}
+
+.ctaButton:hover::before {
+  opacity: 1;
+}
+
+.ctaButton:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(200, 41, 47, 0.3);
+}
+
+.ctaAr,
+.ctaEn {
+  position: relative;
+  z-index: 1;
+}
+
+.ctaAr {
+  font-size: 1rem;
+  font-weight: 600;
+  font-family: var(--font-arabic);
+  line-height: 1;
+}
+
+.ctaEn {
+  font-size: 0.75rem;
+  font-weight: 500;
+  font-family: var(--font-english);
+  line-height: 1;
+}
+
+.mobileMenuToggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: var(--spacing-xs);
+  z-index: 1001;
+}
+
+.hamburger {
+  width: 25px;
+  height: 3px;
+  background: var(--color-black);
+  border-radius: 2px;
+  transition: all var(--transition-normal);
+}
+
+.mobileMenuToggle.open .hamburger:nth-child(1) {
+  transform: rotate(45deg) translate(8px, 8px);
+}
+
+.mobileMenuToggle.open .hamburger:nth-child(2) {
+  opacity: 0;
+}
+
+.mobileMenuToggle.open .hamburger:nth-child(3) {
+  transform: rotate(-45deg) translate(7px, -7px);
+}
+
+@media (max-width: 968px) {
+  .headerContainer {
+    padding: var(--spacing-sm);
+  }
+
+  .nav {
+    gap: 4px;
+  }
+
+  .navLink {
+    padding: 6px var(--spacing-xs);
+  }
+
+  .navLabelAr {
+    font-size: 0.875rem;
+  }
+
+  .navLabelEn {
+    font-size: 0.7rem;
+  }
+
+  .ctaButton {
+    padding: 6px var(--spacing-sm);
+  }
+
+  .ctaAr {
+    font-size: 0.875rem;
+  }
+
+  .ctaEn {
+    font-size: 0.7rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .mobileMenuToggle {
+    display: flex;
+  }
+
+  .nav {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 280px;
+    background: var(--color-white);
+    box-shadow: -4px 0 20px rgba(0, 0, 0, 0.15);
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--spacing-xs);
+    padding: var(--spacing-3xl) var(--spacing-md) var(--spacing-md);
+    transform: translateX(100%);
+    transition: transform var(--transition-normal);
+  }
+
+  .nav.navOpen {
+    transform: translateX(0);
+  }
+
+  .navLink {
+    padding: var(--spacing-sm);
+    flex-direction: row;
+    justify-content: space-between;
+    border-radius: 12px;
+  }
+
+  .navLink::after {
+    display: none;
+  }
+
+  .navLabelAr {
+    font-size: 1.125rem;
+  }
+
+  .navLabelEn {
+    font-size: 0.875rem;
+  }
+
+  .ctaButton {
+    margin: var(--spacing-md) 0 0;
+    padding: var(--spacing-sm);
+    flex-direction: row;
+    justify-content: space-between;
+    border-radius: 12px;
+  }
+
+  .ctaAr {
+    font-size: 1.125rem;
+  }
+
+  .ctaEn {
+    font-size: 0.875rem;
+  }
+
+  .logoImage {
+    max-width: 100px;
+  }
+}
+
+.overlay {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .overlay {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 999;
+    animation: fadeIn 0.3s ease;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .logoImage {
+    max-width: 90px;
+  }
+}
+
