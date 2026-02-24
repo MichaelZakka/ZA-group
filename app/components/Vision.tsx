@@ -1,20 +1,11 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { MdVisibility, MdTrackChanges } from 'react-icons/md';
+import { MdTrackChanges } from 'react-icons/md';
 import { useLanguage } from '../contexts/LanguageContext';
 import styles from './Vision.module.css';
 
 const visionData = [
-  {
-    id: 1,
-    icon: <MdVisibility size={68} />,
-    title: { ar: 'رؤيتنا', en: 'Our Vision' },
-    text: {
-      ar: 'أن نكون الشركة الرائدة في صناعة المنتجات الغذائية، معروفين بالجودة العالية والابتكار المستمر في خدمة عملائنا.',
-      en: 'To be the leading company in the food products industry, known for high quality and continuous innovation in serving our customers.',
-    },
-  },
   {
     id: 2,
     icon: <MdTrackChanges size={68} />,
@@ -50,24 +41,14 @@ export default function Vision() {
     return () => observer.disconnect();
   }, []);
 
+  const mission = visionData[0];
   return (
     <section id="vision" className={styles.vision} ref={sectionRef}>
       <div className="container">
-        <div className={styles.visionGrid}>
-          {visionData.map((item, index) => (
-            <div
-              key={item.id}
-              className={`${styles.visionCard} ${isVisible ? styles.visible : ''}`}
-              style={{ animationDelay: `${index * 0.2}s` }}
-            >
-              <div className={styles.cardIcon}>
-                {item.icon}
-              </div>
-              <h3 className={styles.cardTitle}>{item.title[language]}</h3>
-              <p className={styles.cardText}>{item.text[language]}</p>
-              <div className={styles.cardAccent}></div>
-            </div>
-          ))}
+        <div className={`${styles.missionBlock} ${isVisible ? styles.visible : ''}`}>
+          <div className={styles.missionIcon}>{mission.icon}</div>
+          <h2 className={styles.missionTitle}>{mission.title[language]}</h2>
+          <p className={styles.missionText}>{mission.text[language]}</p>
         </div>
       </div>
     </section>

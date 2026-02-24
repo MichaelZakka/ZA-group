@@ -1,25 +1,25 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { MdStar, MdAccessTime, MdHome, MdVerifiedUser } from 'react-icons/md';
+import { MdLocalCafe, MdSchool, MdPaid, MdVerifiedUser } from 'react-icons/md';
 import { useLanguage } from '../contexts/LanguageContext';
 import styles from './About.module.css';
 
 const values = [
   {
     id: 1,
-    icon: <MdStar size={48} />,
-    name: { ar: 'الجودة', en: 'Quality' },
+    icon: <MdLocalCafe size={48} />,
+    name: { ar: 'نستخدم أجود أنواع الكاكاو', en: 'We use the finest types of cocoa' },
   },
   {
     id: 2,
-    icon: <MdAccessTime size={48} />,
-    name: { ar: 'الاستمرارية', en: 'Continuity' },
+    icon: <MdSchool size={48} />,
+    name: { ar: 'يساعد أطفالك على التركيز والدراسة', en: 'Helps your kids to focus and study' },
   },
   {
     id: 3,
-    icon: <MdHome size={48} />,
-    name: { ar: 'الثقة', en: 'Trust' },
+    icon: <MdPaid size={48} />,
+    name: { ar: 'أسعار منافسة', en: 'Competitive prices' },
   },
 ];
 
@@ -71,8 +71,8 @@ export default function About() {
             <div className={styles.contentText}>
               <p className={styles.paragraph}>
                 {language === 'ar'
-                  ? 'تأسست شركة ZA Gıda في عام 1998، ومنذ ذلك الحين ونحن نقدم منتجات غذائية عالية الجودة للأسواق المحلية والدولية. مع أكثر من 26 عامًا من الخبرة، أصبحنا اسمًا موثوقًا في صناعة المنتجات الغذائية.'
-                  : 'Founded in 1998, ZA Gıda has been delivering premium food products to local and international markets. With over 26 years of experience, we have become a trusted name in the food products industry.'
+                  ? 'نحن ZA Gıda، شركتكم لعشاق الشوكولاتة. نعمل منذ 1998 ونحب ما نقدمه لعائلاتكم.'
+                  : 'We are ZA Gıda, your go-to for chocolate lovers. We have been doing this since 1998 and we love what we bring to your family.'
                 }
               </p>
 

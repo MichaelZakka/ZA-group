@@ -217,7 +217,7 @@
     padding: var(--spacing-sm);
     border-radius: 12px;
     font-size: 1.125rem;
-    text-align: left;
+    text-align: start;
   }
 
   .navLink::after {

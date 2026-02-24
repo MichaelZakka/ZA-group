@@ -65,6 +65,10 @@
   position: relative;
   overflow: hidden;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+  cursor: pointer;
+  font: inherit;
+  width: 100%;
+  text-align: start;
 }
 
 .subsidiaryCard::before {
@@ -164,13 +168,8 @@
   color: var(--color-red);
   font-size: 0.875rem;
   font-weight: 600;
-  cursor: pointer;
   transition: all var(--transition-fast);
   display: inline-block;
-  background: none;
-  border: none;
-  padding: 0;
-  text-align: left;
 }
 
 .learnMore:hover {
@@ -207,8 +206,10 @@
   background: var(--color-white);
   border-radius: 24px;
   padding: var(--spacing-3xl);
-  max-width: 600px;
+  max-width: 640px;
   width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
   position: relative;
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
   animation: slideUp 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -229,20 +230,20 @@
 .modalClose {
   position: absolute;
   top: var(--spacing-md);
-  right: var(--spacing-md);
-  background: var(--color-white);
-  border: 2px solid var(--color-border);
+  inset-inline-end: var(--spacing-md);
+  background: var(--color-bg-gray);
+  border: none;
   border-radius: 50%;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   display: flex;
+  font-size: 1.5rem;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  font-size: 1.5rem;
   color: var(--color-black);
   transition: all var(--transition-normal);
-  z-index: 1;
+  z-index: 2;
 }
 
 .modalClose:hover {
@@ -276,28 +277,72 @@
 }
 
 .modalTitle {
-  font-size: 2rem;
+  font-size: 1.75rem;
   font-weight: 700;
-  color: var(--color-black);
+  color: var(--color-primary-green);
   margin-bottom: var(--spacing-md);
+  padding-inline-end: 48px;
 }
 
-.modalDescription {
-  font-size: 1.125rem;
-  color: var(--color-text-gray);
-  line-height: 1.8;
-  margin-bottom: var(--spacing-xl);
+.modalImages {
+  display: flex;
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-lg);
+  overflow-x: auto;
 }
 
-.modalDetails {
+.modalImage {
+  width: 100%;
+  min-width: 200px;
+  max-width: 280px;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 16px;
+  border: 2px solid var(--color-border);
+}
+
+.modalDescriptionBlock {
+  margin-bottom: var(--spacing-lg);
+}
+
+.modalDescriptionBlock p {
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  color: var(--color-black);
+}
+
+.modalKeyAreas {
   padding-top: var(--spacing-lg);
   border-top: 2px solid var(--color-border);
 }
 
-.modalDetailText {
-  font-size: 1rem;
+.modalKeyAreasTitle {
+  font-size: 1.25rem;
+  font-weight: 700;
   color: var(--color-black);
-  line-height: 1.8;
+  margin-bottom: var(--spacing-sm);
+}
+
+.modalKeyAreas ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.modalKeyAreas li {
+  padding: var(--spacing-xs) 0;
+  padding-inline-start: var(--spacing-lg);
+  position: relative;
+  font-size: 1rem;
+  color: var(--color-text-gray);
+}
+
+.modalKeyAreas li::before {
+  content: '•';
+  position: absolute;
+  inset-inline-start: 0;
+  color: var(--color-primary-green);
+  font-weight: 700;
 }
 
 @media (max-width: 768px) {

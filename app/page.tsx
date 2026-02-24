@@ -15,12 +15,11 @@ export default function Home() {
       <Header />
       <main>
         <Hero />
-        <About />
         <Products />
         <Vision />
+        <About />
         <Subsidiaries />
         <TargetAudience />
-        <Partners />
         <Contact />
         <Footer />
       </main>

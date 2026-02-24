@@ -7,9 +7,9 @@ import LanguageSwitcher from './LanguageSwitcher';
 import styles from './Header.module.css';
 
 const navLinks = [
-  { id: 'about', label: { ar: 'من نحن', en: 'About' } },
   { id: 'products', label: { ar: 'المنتجات', en: 'Products' } },
   { id: 'vision', label: { ar: 'الرؤية', en: 'Vision' } },
+  { id: 'about', label: { ar: 'من نحن', en: 'About' } },
   { id: 'clients', label: { ar: 'عملاؤنا', en: 'Clients' } },
   { id: 'contact', label: { ar: 'تواصل معنا', en: 'Contact' } },
 ];
